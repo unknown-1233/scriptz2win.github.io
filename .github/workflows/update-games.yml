@@ -1,29 +1,30 @@
-name: Update thumbnails and deploy site
+name: Update game thumbnails
 
 on:
   push:
     branches: [main]
+    paths:
+      - 'data/scripts.json'
+      - 'lua/**'
+      - '.github/scripts/update-games.mjs'
+      - '.github/workflows/update-games.yml'
   schedule:
     # Every 15 minutes. Roblox thumbnails are re-checked and, if a game changed
-    # its thumbnail, the new URL is committed and the site is redeployed.
+    # its thumbnail, the new URL is committed. GitHub Pages then rebuilds the
+    # site automatically.
     - cron: '*/15 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: update-games
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  update-games:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -36,7 +37,7 @@ jobs:
       - name: Refresh game names and thumbnails
         run: node .github/scripts/update-games.mjs
 
-      - name: Commit refreshed thumbnails
+      - name: Commit changes
         run: |
           if git diff --quiet -- data/games.json; then
             echo "No changes to data/games.json."
@@ -47,22 +48,3 @@ jobs:
           git add data/games.json
           git commit -m "Update game names and thumbnails"
           git push
-
-      - name: Prepare site files
-        run: |
-          mkdir -p _site
-          cp -r index.html script.html admin.html 404.html css js data img lua favicon.svg .nojekyll _site/
-
-      - name: Set up GitHub Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-
-      - name: Upload site files
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
