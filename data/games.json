@@ -1,0 +1,29 @@
+{
+  "updatedAt": "2026-12-25T05:32:43.895Z",
+  "games": {
+    "920587237": {
+      "placeId": 920587237,
+      "universeId": 383310974,
+      "name": "[DAY 24 🎁] Adopt Me!",
+      "creator": "Uplift Games",
+      "iconUrl": "https://tr.rbxcdn.com/180DAY-36b8b0ef2dc6037a4698801cc7ce4896/512/512/Image/Png/noFilter",
+      "version": "36b8b0ef2dc6037a"
+    },
+    "2753915549": {
+      "placeId": 2753915549,
+      "universeId": 994732206,
+      "name": "[🎁] Blox Fruits",
+      "creator": "Gamer Robot Inc",
+      "iconUrl": "https://tr.rbxcdn.com/180DAY-fe9d424e4ee9e6c60a6e9d81decaf758/512/512/Image/Png/noFilter",
+      "version": "fe9d424e4ee9e6c6"
+    },
+    "6516141723": {
+      "placeId": 6516141723,
+      "universeId": 2440500124,
+      "name": "DOORS 👁️",
+      "creator": "LSPLASH",
+      "iconUrl": "https://tr.rbxcdn.com/180DAY-162de85b0d395c94c02f367b52dc5ddd/512/512/Image/Png/noFilter",
+      "version": "162de85b0d395c94"
+    }
+  }
+}

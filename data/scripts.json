@@ -1,0 +1,43 @@
+{
+  "scripts": [
+    {
+      "id": "b95916251b",
+      "title": "Game Info Printer",
+      "description": "Example script. Prints the current game name, creator and live player count into the developer console (F9). A small, safe way to test an executor.",
+      "tags": [
+        "example",
+        "info",
+        "console"
+      ],
+      "placeId": 920587237,
+      "createdAt": "2026-12-25T05:16:32.706Z",
+      "updatedAt": "2026-12-25T05:16:32.706Z"
+    },
+    {
+      "id": "df2743d5f3",
+      "title": "FPS Counter",
+      "description": "Example script. Adds a tiny FPS counter in the top-left corner. Works in any game.",
+      "tags": [
+        "example",
+        "gui",
+        "fps"
+      ],
+      "placeId": 2753915549,
+      "createdAt": "2026-12-25T05:16:33.007Z",
+      "updatedAt": "2026-12-25T05:16:33.007Z"
+    },
+    {
+      "id": "2a356a7499",
+      "title": "Brighten Screen",
+      "description": "Example script. Raises the screen brightness for dark rooms by changing the local exposure. Only affects your own screen.",
+      "tags": [
+        "example",
+        "visual",
+        "brightness"
+      ],
+      "placeId": 6516141723,
+      "createdAt": "2026-12-25T05:16:33.311Z",
+      "updatedAt": "2026-12-25T05:16:33.311Z"
+    }
+  ]
+}

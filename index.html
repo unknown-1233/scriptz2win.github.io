@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>scriptz2win — Roblox scripts</title>
+  <meta name="description" content="Free Roblox scripts with live game thumbnails. Curated and uploaded by scriptz2win.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">
+        <span class="brand-mark">S2W</span>
+        <span>scriptz<span class="win">2</span>win</span>
+      </a>
+      <nav class="nav">
+        <a class="nav-link active" href="./">Scripts</a>
+        <a class="nav-link" href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="eyebrow">Live game thumbnails</div>
+      <h1>Roblox scripts, <em>all in one place</em></h1>
+      <p>Hand-picked scripts for your favorite games. Every script shows the current thumbnail of its game and updates when the game changes it.</p>
+      <form class="searchbar" id="searchForm" role="search">
+        <input id="searchInput" type="search" placeholder="Search scripts, games, tags…" autocomplete="off" aria-label="Search scripts">
+        <button type="submit">Search</button>
+      </form>
+    </section>
+
+    <section class="section wrap">
+      <div class="game-bar" id="gameBar" aria-label="Filter by game"></div>
+
+      <div class="toolbar">
+        <div class="result-count" id="resultCount">Loading scripts…</div>
+      </div>
+
+      <div class="grid" id="grid">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span id="year"></span> scriptz2win. Not affiliated with Roblox Corporation.</span>
+      <span>Game thumbnails come live from Roblox.</span>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

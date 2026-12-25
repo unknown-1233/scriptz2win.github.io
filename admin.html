@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — scriptz2win</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">
+        <span class="brand-mark">S2W</span>
+        <span>scriptz<span class="win">2</span>win</span>
+      </a>
+      <nav class="nav">
+        <a class="nav-link" href="./">Scripts</a>
+        <a class="nav-link active" href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap admin-shell">
+    <!-- Login -->
+    <section id="loginView" class="hidden">
+      <form class="login-card" id="loginForm">
+        <h1>Admin login</h1>
+        <p>Uploads are saved straight to your GitHub repository, so only you can publish scripts.</p>
+        <div class="field">
+          <label for="tokenInput">GitHub token</label>
+          <input class="input" type="password" id="tokenInput" autocomplete="off" placeholder="github_pat_…" required autofocus>
+          <div class="help">
+            Use a fine-grained token for this repository only, with <strong>Contents: Read and write</strong>.
+            Create one at github.com → Settings → Developer settings → Personal access tokens → Fine-grained tokens.
+            The token is kept in this browser only.
+          </div>
+        </div>
+        <button class="btn primary" type="submit" style="width:100%">Connect GitHub</button>
+      </form>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashView" class="hidden">
+      <div class="admin-head">
+        <div>
+          <h1>Upload dashboard</h1>
+          <p>Add scripts, edit them, or remove them. Game names and thumbnails are refreshed by GitHub Actions automatically.</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <a class="btn" href="./" target="_blank" rel="noopener">View site</a>
+          <button class="btn danger" id="logoutBtn" type="button">Log out</button>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <div class="admin-card">
+          <h2 id="formTitle">Upload a script</h2>
+          <form id="scriptForm">
+            <div class="field">
+              <label for="title">Title</label>
+              <input class="input" id="title" maxlength="120" placeholder="e.g. Auto Farm" required>
+            </div>
+
+            <div class="field">
+              <label for="game">Roblox game link or place ID</label>
+              <input class="input" id="game" placeholder="https://www.roblox.com/games/920587237/Adopt-Me" required>
+              <div class="help">Paste the game page link from roblox.com. GitHub Actions fetches the game name and current thumbnail after you publish (about 1 minute).</div>
+              <div class="game-preview hidden" id="gamePreview">
+                <img id="gamePreviewImg" src="img/placeholder.svg" alt="">
+                <div>
+                  <div class="gp-name" id="gamePreviewName">—</div>
+                  <div class="gp-meta" id="gamePreviewMeta">—</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="description">Description</label>
+              <textarea class="textarea" id="description" maxlength="5000" placeholder="What does the script do? How do you use it?"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="tags">Tags</label>
+              <input class="input" id="tags" placeholder="farm, auto, gui">
+              <div class="help">Separate tags with commas. Up to 10 tags.</div>
+            </div>
+
+            <div class="field">
+              <label for="code">Script code</label>
+              <textarea class="textarea code-input" id="code" maxlength="200000" placeholder="print('hello from scriptz2win')" spellcheck="false" required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn green" id="saveBtn" type="submit">Publish script</button>
+              <button class="btn hidden" id="cancelEditBtn" type="button">Cancel edit</button>
+              <span class="form-note" id="formNote"></span>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h2>Your scripts <span class="form-note" id="scriptCount"></span></h2>
+          <div class="admin-list" id="adminList">
+            <div class="skeleton" style="height:76px"></div>
+            <div class="skeleton" style="height:76px"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span id="year"></span> scriptz2win. Not affiliated with Roblox Corporation.</span>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/github.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

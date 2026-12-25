@@ -1,0 +1,49 @@
+name: Update game thumbnails
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/scripts.json'
+      - 'lua/**'
+      - '.github/scripts/update-games.mjs'
+      - '.github/workflows/update-games.yml'
+  schedule:
+    # Every 10 minutes. Roblox thumbnails are re-checked and, if a game changed
+    # its thumbnail, the new URL is committed and the site picks it up.
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-games
+  cancel-in-progress: false
+
+jobs:
+  update-games:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Refresh game names and thumbnails
+        run: node .github/scripts/update-games.mjs
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- data/games.json; then
+            echo "No changes to data/games.json."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/games.json
+          git commit -m "Update game names and thumbnails"
+          git push
