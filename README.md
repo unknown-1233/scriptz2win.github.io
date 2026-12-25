@@ -3,7 +3,7 @@
 A Roblox script library like ScriptBlox, with two differences:
 
 - **You are the only uploader.** Scripts can only be added, edited or deleted from the admin page, and saving requires your GitHub token.
-- **Game thumbnails are live.** Every script is linked to a Roblox game. A GitHub Actions workflow asks Roblox for each game's current name and thumbnail every 10 minutes, so when a game developer changes the thumbnail, the site shows the new one automatically.
+- **Game thumbnails are live.** Every script is linked to a Roblox game. A GitHub Actions workflow asks Roblox for each game's current name and thumbnail every 15 minutes, so when a game developer changes the thumbnail, the site shows the new one automatically.
 
 The whole site is static and runs on GitHub Pages. There is no server to pay for or maintain.
 
@@ -28,7 +28,7 @@ The page commits the script to `lua/<id>.lua` and updates `data/scripts.json`. T
 ## How live thumbnails work
 
 - `data/scripts.json` holds script details and each script's Roblox place ID. It never holds a thumbnail.
-- `.github/workflows/update-games.yml` runs on every push and every 10 minutes. It runs `.github/scripts/update-games.mjs`, which asks the Roblox APIs for each game's current name and icon URL and writes them to `data/games.json`.
+- `.github/workflows/update-games.yml` runs on every push and every 15 minutes. It runs `.github/scripts/update-games.mjs`, which asks the Roblox APIs for each game's current name and icon URL, writes them to `data/games.json`, commits the change and deploys the site to GitHub Pages.
 - The site reads `data/games.json` fresh (no cache) on load and once a minute, so a changed game thumbnail appears on its own.
 - If a game has no icon yet, a neutral placeholder is shown.
 
@@ -42,7 +42,7 @@ The page commits the script to `lua/<id>.lua` and updates `data/scripts.json`. T
 | `data/scripts.json` | Script list (edited by the admin page) |
 | `lua/<id>.lua` | Script code (edited by the admin page) |
 | `data/games.json` | Current game names and thumbnail URLs (written by the workflow) |
-| `.github/workflows/update-games.yml` | Scheduled thumbnail refresh |
+| `.github/workflows/update-games.yml` | Thumbnail refresh and GitHub Pages deploy |
 | `.github/scripts/update-games.mjs` | Roblox lookup used by the workflow |
 
 ## Run locally
@@ -57,6 +57,6 @@ To refresh thumbnails locally: `node .github/scripts/update-games.mjs`
 ## Notes
 
 - If you rename your GitHub account or repository, update `OWNER`, `REPO` and `RAW_BASE` in `js/config.js`.
-- Check that GitHub Pages is enabled: repository → Settings → Pages → Source: Deploy from a branch → `main` / root.
+- GitHub Pages must use the GitHub Actions source: repository → Settings → Pages → Build and deployment → Source: GitHub Actions. The workflow turns Pages on by itself when it can; if the first run fails at "Set up GitHub Pages", pick that source once in Settings.
 - The one-line loadstring points at `raw.githubusercontent.com`, so script updates are live without a site rebuild.
 - This project is not affiliated with Roblox Corporation.
